@@ -1,0 +1,606 @@
+/* ============================================
+   MAGICAL SCROLL GIFT - Romantic Love Theme
+   Classic scroll design + gold stardust trails
+   ============================================ */
+
+:root {
+  --bg-deep: #1a0a12;
+  --bg-mid: #2d1220;
+  --bg-rose: #4a1c2e;
+  --parchment: #f7e8c8;
+  --parchment-dark: #e8d4a8;
+  --ink: #2c1810;
+  --gold: #d4af37;
+  --gold-light: #f0d77b;
+  --rose: #c44569;
+  --deep-rose: #8b2e4a;
+  --wood: #5c3a21;
+  --wood-dark: #3d2614;
+  --ribbon: #b91c3c;
+  --ribbon-dark: #8b152e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background: var(--bg-deep);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+  user-select: none;
+}
+
+/* ===== LOVE-THEMED BACKGROUND ===== */
+body {
+  background: 
+    radial-gradient(ellipse at 20% 15%, rgba(196, 69, 105, 0.25) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 85%, rgba(139, 46, 74, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+    linear-gradient(165deg, #1a0a12 0%, #2d1220 35%, #3d1828 65%, #1a0a12 100%);
+  position: relative;
+}
+
+/* Soft floating rose petals / heart-like ambient shapes via CSS */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 15% 25%, rgba(212, 175, 55, 0.06) 0%, transparent 3%),
+    radial-gradient(circle at 85% 70%, rgba(196, 69, 105, 0.07) 0%, transparent 4%),
+    radial-gradient(circle at 40% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 3%),
+    radial-gradient(circle at 70% 20%, rgba(196, 69, 105, 0.06) 0%, transparent 3.5%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient particles canvas */
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Soft romantic vignette */
+.vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(20, 5, 12, 0.75) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===== STAGE ===== */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 3.5vh;
+  z-index: 5;
+  overflow: hidden;
+}
+
+/* Gift title */
+.gift-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 3.8vw, 2rem);
+  font-weight: 600;
+  color: var(--gold);
+  text-shadow: 
+    0 0 25px rgba(212, 175, 55, 0.7),
+    0 0 50px rgba(196, 69, 105, 0.3),
+    0 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  margin-bottom: 1.2vh;
+  z-index: 10;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.gift-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gift-title.fade-out {
+  opacity: 0;
+  transform: translateY(-30px);
+  pointer-events: none;
+}
+
+/* ===== SCROLL CONTAINER ===== */
+.scroll-container {
+  position: relative;
+  width: min(86vw, 520px);
+  max-height: 74vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 8;
+  opacity: 0;
+  transform: scale(0.9) translateY(25px);
+  transition: opacity 1s ease, transform 1s ease;
+  flex-shrink: 0;
+}
+
+.scroll-container.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.scroll-container.hidden-away {
+  opacity: 0;
+  transform: scale(0.88) translateY(-50px);
+  pointer-events: none;
+  transition: opacity 1.1s ease, transform 1.1s ease;
+}
+
+/* Poem scroll */
+.poem-scroll {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.9) translateY(40px);
+  opacity: 0;
+  z-index: 9;
+}
+
+.poem-scroll.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1) translateY(0);
+}
+
+/* Scroll label */
+.scroll-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  margin-bottom: 8px;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  text-transform: uppercase;
+}
+
+.poem-scroll.visible .scroll-label {
+  opacity: 1;
+}
+
+/* ===== CLASSIC SCROLL DESIGN (matching uploaded image) ===== */
+
+/* Wooden roller ends */
+.scroll-roll {
+  width: 112%;
+  height: 32px;
+  position: relative;
+  z-index: 15;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-roll {
+  margin-bottom: -8px;
+}
+
+.bottom-roll {
+  margin-top: -8px;
+  opacity: 0;
+  transform: scaleY(0.3);
+  transition: opacity 0.5s ease, transform 0.7s ease;
+}
+
+.bottom-roll.visible {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* The wooden cylinder look */
+.roll-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #7a4f2e 0%,
+    #a67c52 18%,
+    #c9a06b 35%,
+    #e8d0a0 50%,
+    #c9a06b 65%,
+    #a67c52 82%,
+    #6b4226 100%
+  );
+  border-radius: 40% / 100%;
+  box-shadow: 
+    inset 0 5px 10px rgba(255,255,255,0.35),
+    inset 0 -5px 10px rgba(0,0,0,0.35),
+    0 6px 16px rgba(0,0,0,0.45);
+  position: relative;
+}
+
+/* Wooden end caps (knobs) */
+.roll-inner::before,
+.roll-inner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(circle at 35% 35%, #c9a06b, #5c3a21 70%);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: 
+    inset 0 2px 4px rgba(255,255,255,0.3),
+    0 2px 6px rgba(0,0,0,0.4);
+  z-index: 2;
+}
+
+.roll-inner::before {
+  left: -11px;
+}
+
+.roll-inner::after {
+  right: -11px;
+}
+
+/* Red ribbon / seal on top and bottom */
+.scroll-roll::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 36px;
+  background: linear-gradient(180deg, var(--ribbon) 0%, var(--ribbon-dark) 100%);
+  border-radius: 3px;
+  z-index: 16;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+
+.top-roll::after {
+  top: 18px;
+  /* Wax seal circle on top ribbon */
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #e03a5c, #9b1b32 75%);
+  box-shadow: 
+    inset 0 2px 4px rgba(255,255,255,0.25),
+    0 3px 8px rgba(0,0,0,0.4);
+}
+
+.bottom-roll::after {
+  bottom: 14px;
+  width: 26px;
+  height: 22px;
+  border-radius: 2px;
+}
+
+/* Paper body - classic parchment */
+.scroll-paper {
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #faf0d8 0%,
+    #f5e6c4 30%,
+    #f0dcb8 70%,
+    #ebe0b0 100%
+  );
+  box-shadow: 
+    0 0 0 1px rgba(180, 140, 90, 0.35),
+    12px 0 28px rgba(0,0,0,0.22),
+    -12px 0 28px rgba(0,0,0,0.22),
+    inset 0 0 50px rgba(160, 120, 70, 0.12);
+  transition: height 3.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  z-index: 10;
+}
+
+.scroll-paper.unrolled {
+  height: min(50vh, 400px);
+}
+
+#poemPaper.unrolled {
+  height: min(56vh, 440px);
+}
+
+/* Subtle paper texture + aged edges */
+.paper-texture {
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(160, 120, 70, 0.025) 3px,
+      rgba(160, 120, 70, 0.025) 5px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft side aging */
+.scroll-paper::before,
+.scroll-paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.scroll-paper::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(160,120,70,0.22), transparent);
+}
+
+.scroll-paper::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(160,120,70,0.22), transparent);
+}
+
+.paper-content {
+  position: relative;
+  z-index: 5;
+  padding: 24px 30px 22px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180,140,90,0.4) transparent;
+}
+
+.paper-content::-webkit-scrollbar {
+  width: 5px;
+}
+.paper-content::-webkit-scrollbar-thumb {
+  background: rgba(180,140,90,0.45);
+  border-radius: 4px;
+}
+
+.message-area {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(0.95rem, 2.35vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  letter-spacing: 0.015em;
+  min-height: 100%;
+  position: relative;
+  max-width: 100%;
+}
+
+.message-area .char {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  display: inline;
+}
+
+.message-area .char.visible {
+  opacity: 1;
+}
+
+.message-area .signature {
+  display: block;
+  margin-top: 1.15em;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.5em;
+  color: #5c3a1e;
+}
+
+#poemArea {
+  font-size: clamp(0.86rem, 2.05vw, 1.05rem);
+  line-height: 1.5;
+}
+
+/* ===== PEACOCK ===== */
+.peacock {
+  position: absolute;
+  top: 5%;
+  left: -230px;
+  width: 190px;
+  height: 115px;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.peacock.flying {
+  animation: peacockFly 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes peacockFly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 20px) scale(0.7) rotate(-8deg);
+  }
+  12% { opacity: 1; }
+  50% {
+    transform: translate(calc(50vw - 95px), -8px) scale(1) rotate(4deg);
+  }
+  88% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(100vw + 50px), 25px) scale(0.8) rotate(12deg);
+    visibility: hidden;
+  }
+}
+
+.peacock-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+}
+
+/* ===== FEATHER ===== */
+.feather {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  width: 32px;
+  height: 100px;
+  z-index: 22;
+  opacity: 0;
+  transform: translateX(-50%) rotate(-25deg) scale(0.6);
+  pointer-events: none;
+  will-change: transform, opacity;
+  visibility: hidden;
+}
+
+.feather.dropping {
+  visibility: visible;
+  animation: featherDrop 1.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.feather.gone {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  display: none !important;
+}
+
+@keyframes featherDrop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-40px) rotate(-40deg) scale(0.5);
+  }
+  18% { opacity: 1; }
+  70% {
+    transform: translateX(-50%) translateY(105px) rotate(12deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(140px) rotate(0deg) scale(1);
+  }
+}
+
+.feather-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+}
+
+/* ===== QUILL ===== */
+.quill {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  width: 38px;
+  height: 120px;
+  z-index: 25;
+  opacity: 0;
+  transform: translateX(-50%) translateY(140px) rotate(0deg) scale(0.9);
+  pointer-events: none;
+  will-change: transform, opacity, left, top;
+  visibility: hidden;
+}
+
+.quill.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.quill-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+  transform-origin: 50% 90%;
+}
+
+.quill.writing .quill-svg {
+  animation: quillWobble 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes quillWobble {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(3deg); }
+}
+
+/* ===== STARDUST CANVAS ===== */
+#stardust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 24;
+  pointer-events: none;
+}
+
+/* ===== HINT ===== */
+.hint {
+  position: fixed;
+  bottom: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: rgba(212, 175, 55, 0.75);
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  pointer-events: none;
+}
+
+.hint.visible { opacity: 1; }
+.hint.fade { opacity: 0; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .scroll-container { width: min(92vw, 480px); }
+  .scroll-paper.unrolled { height: min(46vh, 360px); }
+  #poemPaper.unrolled { height: min(52vh, 400px); }
+  .paper-content { padding: 18px 22px 16px; }
+  .peacock { width: 150px; height: 95px; }
+}
+
+@media (max-width: 600px) {
+  .scroll-container { width: 94vw; }
+  .scroll-paper.unrolled { height: min(44vh, 340px); }
+  #poemPaper.unrolled { height: min(50vh, 380px); }
+  .gift-title { font-size: 1.15rem; }
+  .message-area { font-size: 0.9rem; }
+  #poemArea { font-size: 0.84rem; }
+}
+
+@media (orientation: landscape) and (max-height: 700px) {
+  .stage { padding-top: 1.5vh; }
+  .scroll-paper.unrolled { height: min(55vh, 300px); }
+  #poemPaper.unrolled { height: min(60vh, 320px); }
+  .gift-title { margin-bottom: 0.6vh; font-size: 1.15rem; }
+  .paper-content { padding: 12px 20px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-paper { transition-duration: 0.7s; }
+  .peacock.flying, .feather.dropping { animation-duration: 0.5s; }
+}

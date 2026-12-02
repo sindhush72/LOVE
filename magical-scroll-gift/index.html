@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Magical Gift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient magical particles canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- Soft vignette / magical glow overlay -->
+  <div class="vignette"></div>
+
+  <!-- Main stage -->
+  <div class="stage">
+    <!-- Title that fades in then out -->
+    <h1 class="gift-title" id="giftTitle"></h1>
+
+    <!-- ========== FIRST SCROLL (Love Letter) ========== -->
+    <div class="scroll-container" id="scrollContainer">
+      <div class="scroll-roll top-roll">
+        <div class="roll-inner"></div>
+      </div>
+
+      <div class="scroll-paper" id="scrollPaper">
+        <div class="paper-texture"></div>
+        <div class="paper-content">
+          <div class="message-area" id="messageArea">
+            <!-- Text written by the quill -->
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-roll bottom-roll">
+        <div class="roll-inner"></div>
+      </div>
+    </div>
+
+    <!-- ========== SECOND SCROLL (Poem) ========== -->
+    <div class="scroll-container poem-scroll" id="poemScrollContainer">
+      <div class="scroll-label" id="poemLabel">Poem</div>
+      <div class="scroll-roll top-roll">
+        <div class="roll-inner"></div>
+      </div>
+
+      <div class="scroll-paper" id="poemPaper">
+        <div class="paper-texture"></div>
+        <div class="paper-content">
+          <div class="message-area" id="poemArea">
+            <!-- Poem written by the quill -->
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-roll bottom-roll poem-bottom-roll">
+        <div class="roll-inner"></div>
+      </div>
+    </div>
+
+    <!-- Peacock (flies once) -->
+    <div class="peacock" id="peacock">
+      <svg viewBox="0 0 240 140" class="peacock-svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0a3d62"/>
+            <stop offset="50%" stop-color="#0984e3"/>
+            <stop offset="100%" stop-color="#00b894"/>
+          </linearGradient>
+          <linearGradient id="tailGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#00cec9"/>
+            <stop offset="35%" stop-color="#6c5ce7"/>
+            <stop offset="70%" stop-color="#fd79a8"/>
+            <stop offset="100%" stop-color="#a29bfe"/>
+          </linearGradient>
+        </defs>
+        <g class="tail">
+          <path d="M90 75 Q30 40 10 80 Q40 95 90 85" fill="url(#tailGrad)" opacity="0.85"/>
+          <path d="M95 70 Q40 20 5 55 Q35 75 95 78" fill="#00b894" opacity="0.8"/>
+          <path d="M100 80 Q50 100 15 110 Q45 90 100 88" fill="#6c5ce7" opacity="0.75"/>
+          <path d="M85 65 Q25 50 0 70 Q30 85 85 75" fill="#fd79a8" opacity="0.7"/>
+        </g>
+        <ellipse cx="140" cy="70" rx="38" ry="24" fill="url(#bodyGrad)"/>
+        <ellipse cx="125" cy="55" rx="28" ry="14" fill="#74b9ff" opacity="0.85" transform="rotate(-20 125 55)"/>
+        <path d="M170 65 Q195 45 200 60 Q190 80 170 75" fill="#0a3d62"/>
+        <circle cx="202" cy="58" r="11" fill="#0a3d62"/>
+        <path d="M211 58 L225 61 L211 64 Z" fill="#fdcb6e"/>
+        <path d="M198 48 Q195 32 200 28" stroke="#00cec9" stroke-width="2.5" fill="none"/>
+        <path d="M202 47 Q204 30 208 28" stroke="#fd79a8" stroke-width="2" fill="none"/>
+        <path d="M206 48 Q210 35 212 32" stroke="#a29bfe" stroke-width="2" fill="none"/>
+        <circle cx="200" cy="27" r="2.8" fill="#fdcb6e"/>
+        <circle cx="206" cy="55" r="2.5" fill="#fff"/>
+        <circle cx="206.5" cy="55" r="1.2" fill="#000"/>
+      </svg>
+    </div>
+
+    <!-- Single feather that drops (then disappears completely) -->
+    <div class="feather" id="feather">
+      <svg viewBox="0 0 40 120" class="feather-svg">
+        <defs>
+          <linearGradient id="featherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00cec9"/>
+            <stop offset="40%" stop-color="#6c5ce7"/>
+            <stop offset="70%" stop-color="#fd79a8"/>
+            <stop offset="100%" stop-color="#a29bfe"/>
+          </linearGradient>
+        </defs>
+        <line x1="20" y1="5" x2="20" y2="115" stroke="#5d4e37" stroke-width="1.5"/>
+        <path d="M20 15 Q5 25 8 40 Q12 30 20 35 Q28 30 32 40 Q35 25 20 15" fill="url(#featherGrad)" opacity="0.95"/>
+        <path d="M20 40 Q3 55 10 75 Q15 60 20 65 Q25 60 30 75 Q37 55 20 40" fill="url(#featherGrad)" opacity="0.9"/>
+        <path d="M20 70 Q6 85 12 105 Q16 90 20 95 Q24 90 28 105 Q34 85 20 70" fill="url(#featherGrad)" opacity="0.85"/>
+        <circle cx="20" cy="30" r="6" fill="#2d3436" opacity="0.6"/>
+        <circle cx="20" cy="30" r="3.5" fill="#00cec9"/>
+        <circle cx="20" cy="30" r="1.5" fill="#fdcb6e"/>
+      </svg>
+    </div>
+
+    <!-- The one and only Quill (appears after feather transforms) -->
+    <div class="quill" id="quill">
+      <svg viewBox="0 0 50 140" class="quill-svg">
+        <defs>
+          <linearGradient id="quillFeatherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00cec9"/>
+            <stop offset="40%" stop-color="#6c5ce7"/>
+            <stop offset="70%" stop-color="#fd79a8"/>
+            <stop offset="100%" stop-color="#a29bfe"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(5,0)">
+          <line x1="20" y1="5" x2="20" y2="85" stroke="#5d4e37" stroke-width="1.8"/>
+          <path d="M20 12 Q4 22 8 40 Q13 28 20 33 Q27 28 32 40 Q36 22 20 12" fill="url(#quillFeatherGrad)" opacity="0.95"/>
+          <path d="M20 38 Q3 55 10 78 Q15 60 20 66 Q25 60 30 78 Q37 55 20 38" fill="url(#quillFeatherGrad)" opacity="0.9"/>
+          <circle cx="20" cy="28" r="5.5" fill="#2d3436" opacity="0.55"/>
+          <circle cx="20" cy="28" r="3" fill="#00cec9"/>
+          <circle cx="20" cy="28" r="1.2" fill="#fdcb6e"/>
+        </g>
+        <path d="M22 85 L28 85 L26 130 L20 130 Z" fill="#8B4513"/>
+        <path d="M20 128 L26 128 L25 138 L21 138 Z" fill="#333"/>
+        <path d="M22 136 L24 142 L26 136" fill="#1a1a1a"/>
+      </svg>
+    </div>
+
+    <!-- Stardust canvas -->
+    <canvas id="stardust"></canvas>
+  </div>
+
+  <!-- Soft instructional text (fades away) -->
+  <div class="hint" id="hint">A gift of magic is unfolding...</div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
